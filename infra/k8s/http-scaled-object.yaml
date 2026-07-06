@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: recursing-lamarr-d931d3cdac-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-62b0a6-coll-af8162126fb04e2fa54be173627ac90e/ # e.g. /infallible-naveen-... recursing-lamarr-d931d3cdac/
+  scaleTargetRef:
+    name: recursing-lamarr-d931d3cdac-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: recursing-lamarr-d931d3cdac-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
